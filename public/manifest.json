@@ -1,0 +1,10 @@
+{
+  "name": "BrayFin — Bray Tech",
+  "short_name": "BrayFin",
+  "description": "Aplicativo gratuito de controle financeiro pessoal da Bray Tech.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04070F",
+  "theme_color": "#1D72FF",
+  "orientation": "portrait"
+}

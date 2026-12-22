@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private financial preferences and onboarding diagnosis for an authenticated BrayFin user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["BRL", "USD", "EUR", "GBP"]
+        },
+        "monthlyIncomeGoal": {
+          "type": "number"
+        },
+        "savingsRateTarget": {
+          "type": "number"
+        },
+        "hideBalances": {
+          "type": "boolean"
+        },
+        "demoSeeded": {
+          "type": "boolean"
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "financialScore": {
+          "type": "number"
+        },
+        "goal3Years": {
+          "type": "number"
+        },
+        "hasLoans": {
+          "type": "boolean"
+        },
+        "moneyKnowledge": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "methodStatus": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "trackingFrequency": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "monthEndStatus": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dream": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "blocker": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "impulseGuilt": {
+          "type": "number"
+        },
+        "timeCommitment": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "currency",
+        "monthlyIncomeGoal",
+        "savingsRateTarget",
+        "hideBalances",
+        "demoSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinancialAccount": {
+      "title": "FinancialAccount",
+      "description": "Bank account, wallet, savings, investment, or credit card owned by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "institution": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "type": { "type": "string", "enum": ["corrente", "poupanca", "carteira", "investimento", "cartao"] },
+        "initialBalance": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "closingDay": { "type": "number" },
+        "dueDay": { "type": "number" },
+        "color": { "type": "string", "minLength": 4, "maxLength": 9, "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "includeInTotal": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "institution", "type", "initialBalance", "creditLimit", "closingDay", "dueDay", "color", "includeInTotal", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Income, expense, or account transfer entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["receita", "despesa", "transferencia"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toAccountId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["pago", "pendente"] },
+        "paymentMethod": { "type": "string", "enum": ["pix", "debito", "credito", "dinheiro", "boleto", "transferencia"] },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "installmentCurrent": { "type": "number" },
+        "installmentTotal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "description", "type", "amount", "category", "accountId", "toAccountId", "date", "status", "paymentMethod", "notes", "installmentCurrent", "installmentTotal", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly spending cap per expense category.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "month": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "limitAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "month", "limitAmount", "createdAt", "updatedAt"]
+    },
+    "FinancialGoal": {
+      "title": "FinancialGoal",
+      "description": "Personal savings objective with target amount and deadline.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "color": { "type": "string", "minLength": 4, "maxLength": 9, "pattern": "^#[0-9a-fA-F]{3,8}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "category", "targetAmount", "currentAmount", "deadline", "color", "createdAt", "updatedAt"]
+    },
+    "RecurringBill": {
+      "title": "RecurringBill",
+      "description": "Monthly recurring bill or income reminder.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["receita", "despesa"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dueDay": { "type": "number" },
+        "active": { "type": "boolean" },
+        "lastSettledMonth": { "type": "string", "minLength": 0, "maxLength": 7 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "type", "amount", "category", "accountId", "dueDay", "active", "lastSettledMonth", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user private financial preferences and onboarding diagnosis."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/FinancialAccount" },
+      "description": "Financial accounts and credit cards belonging to the user."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Income, expense, and transfer records belonging to the user."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "Monthly spending budgets per category belonging to the user."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/FinancialGoal" },
+      "description": "Savings goals and targets belonging to the user."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/RecurringBill" },
+      "description": "Recurring monthly bills and income schedules belonging to the user."
+    }
+  }
+}

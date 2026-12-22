@@ -1,0 +1,8 @@
+{
+  "name": "Remix BrayFin — Controle Financeiro Bray Tech",
+  "description": "Aplicativo gratuito de controle financeiro pessoal e empresarial desenvolvido pela Bray Tech. Gerencie receitas, despesas, contas, cartões, orçamentos, metas e relatórios em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
